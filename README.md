@@ -2,7 +2,8 @@
 
 A small pixel-art study room you can share with other people. Make a little avatar, pick a place (library, school, café or park), sit in an empty seat and get to work next to whoever else is there.
 
-(docs/preview.png)
+![Lamplight preview](public/docs/preview.png)
+
 
 ## What's in it
 
