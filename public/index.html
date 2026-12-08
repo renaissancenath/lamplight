@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>lamplight · study together</title>
+  <meta name="description" content="Pixel study rooms. Pick a seat in a library, classroom, café or park and study next to real people." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23c2533d' d='M2 1h4v1h1v2H1V2h1z'/%3E%3Cpath fill='%23f0cf6a' d='M3 4h2v1h1v2H2V5h1z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- lobby -->
+  <section id="lobby" class="view">
+    <header class="topline">
+      <div class="brand"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#c2533d" d="M2 1h4v1h1v2H1V2h1z"/><path fill="#f0cf6a" d="M3 4h2v1h1v2H2V5h1z"/><path fill="#1a1420" d="M3 0h2v1H3z"/></svg>lamplight</div>
+      <div class="live"><i class="pulse"></i><b id="onlineCount">0</b><span>&nbsp;studying now</span></div>
+    </header>
+
+    <main class="lobby-grid">
+      <div class="box maker">
+        <div id="greet" class="greet hidden"></div>
+        <div class="maker-top">
+          <div class="preview-wrap"><canvas id="preview" width="16" height="20"></canvas></div>
+          <div class="name-wrap">
+            <label for="nameInput" class="eyebrow">Your name</label>
+            <input id="nameInput" maxlength="16" autocomplete="off" placeholder="type here" />
+            <p class="hint">No sign up, no password. This computer remembers your name, look and streak.</p>
+          </div>
+        </div>
+        <div id="opts" class="opts"></div>
+        <p id="lobbyError" class="error"></p>
+      </div>
+
+      <div class="rooms">
+        <h1>Pick a place<br>to study</h1>
+        <div id="roomCards" class="room-cards"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- room -->
+  <section id="room" class="view hidden">
+    <div class="stage">
+      <div class="screen" id="screen">
+        <canvas id="scene"></canvas>
+        <div id="tags"></div>
+      </div>
+    </div>
+
+    <header class="roombar">
+      <div class="left">
+        <button class="pill" id="backBtn" title="Back to lobby">&lt; Lobby</button>
+        <div class="pill dark"><span id="roomTitle">Library</span>&nbsp;<small><b id="hereCount">1</b> here</small></div>
+      </div>
+      <div class="right">
+        <div class="pill live-pill"><i class="pulse"></i><b id="onlineCount2">0</b>&nbsp;online</div>
+        <div class="pill me-chip" id="meChip"></div>
+      </div>
+    </header>
+
+    <div class="mini-timer hidden" id="miniTimer"></div>
+    <div class="toast" id="toast"></div>
+
+    <nav class="dock" id="dock">
+      <button data-panel="timer"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h2v1H3zM2 1h4v1h1v1h1v3H7v1H6v1H2V7H1V6H0V3h1V2h1zm1 1v1H2v3h1v1h2V6h1V3H5V2zm1 1h1v2H4z"/></svg><span>Timer</span></button>
+      <button data-panel="sounds"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M0 3h1v2H0zM2 2h1v4H2zM4 0h1v8H4zM6 2h1v4H6z"/></svg><span>Sounds</span></button>
+      <button data-panel="calendar"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h1v1h4V0h1v1h1v7H0V1h1zm0 3v4h6V3zm1 1h1v1H2zm2 0h1v1H4zm2 0h1v1H6z"/></svg><span>Streak</span></button>
+      <button data-panel="tasks"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M0 1h2v2H0zM3 1h5v1H3zM0 5h2v2H0zM3 5h5v1H3z"/></svg><span>Tasks</span></button>
+      <i class="sep"></i>
+      <button id="standBtn" class="stand hidden"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2z"/></svg><span>Stand</span></button>
+    </nav>
+
+    <aside class="panel box" id="panel">
+      <button class="close" id="panelClose" aria-label="Close">x</button>
+
+      <section data-section="timer">
+        <h3>Focus timer</h3>
+        <div class="seg" id="timerModes">
+          <button data-mode="focus" class="on">Focus</button><button data-mode="short">Break</button><button data-mode="long">Long</button>
+        </div>
+        <div class="clock">
+          <div id="timeLeft">25:00</div>
+          <div class="blocks" id="timerBar"></div>
+          <small id="timerLabel">ready when you are</small>
+        </div>
+        <div class="row-btns">
+          <button class="btn" id="timerStart">Start</button>
+          <button class="btn ghost" id="timerReset">Reset</button>
+          <button class="btn ghost" id="timerSkip">Skip</button>
+        </div>
+        <div class="presets" id="presets"></div>
+        <div class="sessions"><span>Sessions today</span><div id="sessionDots"></div></div>
+      </section>
+
+      <section data-section="sounds">
+        <h3>Sounds</h3>
+        <div class="eyebrow">Weather</div>
+        <div class="seg wrap" id="weatherModes">
+          <button data-weather="live">Live</button><button data-weather="clear">Clear</button><button data-weather="rain">Rain</button><button data-weather="storm">Storm</button><button data-weather="snow">Snow</button>
+        </div>
+        <p class="note" id="weatherNote"></p>
+        <div class="eyebrow">Music</div>
+        <div class="seg wrap" id="musicModes">
+          <button data-music="lofi">Lo-fi</button><button data-music="piano">Piano</button><button data-music="ambient">Ambient</button><button data-music="off">Off</button>
+        </div>
+        <div id="sliders"></div>
+      </section>
+
+      <section data-section="calendar">
+        <h3>Your streak</h3>
+        <div class="stats" id="statsBox"></div>
+        <div class="cal-head"><button class="icon" id="calPrev">&lt;</button><b id="calMonth"></b><button class="icon" id="calNext">&gt;</button></div>
+        <div class="cal" id="cal"></div>
+        <p class="note" id="streakRule"></p>
+      </section>
+
+      <section data-section="tasks">
+        <h3>Tasks</h3>
+        <form id="taskForm" class="task-form"><input id="taskInput" maxlength="80" placeholder="add a task" autocomplete="off" /><button class="btn small">Add</button></form>
+        <ul id="taskList" class="tasks"></ul>
+        <button class="link" id="clearDone">clear finished</button>
+      </section>
+    </aside>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
