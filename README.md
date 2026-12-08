@@ -25,40 +25,6 @@ The rooms are drawn on a 320x180 canvas and only ever scaled up by whole numbers
 
 Plain HTML, CSS and JavaScript on the front end. Node.js with Express and Socket.io on the back end. SQL for storage (SQLite locally, Postgres in production). No frameworks and no build step.
 
-## Run it locally
-
-```bash
-npm install
-npm start
-```
-
-Then open http://localhost:3000. To test multiplayer, open a second browser or an incognito window.
-
-## Deploy for free
-
-1. Push this repo to GitHub
-2. Create a free Postgres database on [Neon](https://neon.tech) and copy its connection string
-3. On [Render](https://render.com), choose **New → Blueprint** and pick this repo (it reads `render.yaml`)
-4. Paste the Neon string into `DATABASE_URL` and deploy
-
-Without `DATABASE_URL` the app falls back to SQLite. That works, but Render's free disk is wiped on every restart, so streaks wouldn't survive. Free Render instances also go to sleep after about 15 minutes with no traffic, so the first visit after that takes a few seconds to load.
-
-## Project layout
-
-```
-server.js          rooms, seats, presence, streak minutes
-db.js              tiny SQL layer (sqlite or postgres)
-public/
-  index.html
-  css/style.css
-  fonts/           Pixelify Sans + Silkscreen (OFL)
-  js/app.js        lobby, room UI, timer, calendar, tasks
-  js/pixel.js      palette, 3x5 font, avatar + NPC sprites
-  js/rooms.js      the four rooms
-  js/scene.js      draw loop, scaling, NPC walking, seat clicks
-  js/weather.js    rain, storm, snow, live weather
-  js/audio.js      generated music, ambience and weather sounds
-```
 
 ## License
 
