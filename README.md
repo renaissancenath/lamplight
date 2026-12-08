@@ -24,8 +24,3 @@ The rooms are drawn on a 320x180 canvas and only ever scaled up by whole numbers
 ## Stack
 
 Plain HTML, CSS and JavaScript on the front end. Node.js with Express and Socket.io on the back end. SQL for storage (SQLite locally, Postgres in production). No frameworks and no build step.
-
-
-## License
-
-Code is MIT. The fonts in `public/fonts` are under the SIL Open Font License.
